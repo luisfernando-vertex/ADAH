@@ -1,0 +1,12 @@
+{
+  "name": "adah",
+  "version": "0.1.0",
+  "description": "ADAH — Organic Routines",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADAH — Organic Routines</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/principal.css">
+  <link rel="stylesheet" href="css/routine.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/views/principal.js"></script>
+  <script defer src="js/views/routine.js"></script>
+  <script defer src="js/views/calendar.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- PRINCIPAL_AREA -->
+    <section id="view-principal" class="view view--principal is-active" aria-label="Main Menu">
+      <aside class="sidebar">
+        <div
+          id="user-photo"
+          class="user-photo"
+          role="button"
+          tabindex="0"
+          aria-label="Upload profile photo"
+          title="Click to set your profile photo"
+        >
+          <img id="user-photo-img" class="user-photo__img" alt="User profile" hidden>
+          <span class="user-photo__hint" aria-hidden="true">photo</span>
+          <input id="user-photo-input" type="file" accept="image/*" hidden>
+        </div>
+
+        <nav class="buttons-container" aria-label="Primary navigation">
+          <button type="button" class="nav-link is-active" data-nav="routine">Routine</button>
+          <button type="button" class="nav-link" data-nav="calendar">Calendar</button>
+        </nav>
+      </aside>
+
+      <div id="principal-routines" class="principal-routines">
+        <div id="folder-stage" class="folder-stage">
+          <div id="folder-stack" class="folder-stack" role="list" aria-label="Routine folders"></div>
+        </div>
+
+        <div id="stack-indicator" class="stack-indicator" aria-hidden="true">
+          <span class="stack-indicator__cap stack-indicator__cap--top"></span>
+          <div id="stack-indicator-track" class="stack-indicator__track">
+            <span class="stack-indicator__seg"></span>
+            <span class="stack-indicator__seg"></span>
+            <span class="stack-indicator__seg"></span>
+            <span class="stack-indicator__seg"></span>
+            <span class="stack-indicator__seg"></span>
+            <span id="stack-indicator-dot" class="stack-indicator__active-dot"></span>
+          </div>
+          <span class="stack-indicator__cap stack-indicator__cap--bottom"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTINE_MONTAGE -->
+    <section id="view-routine" class="view view--routine" aria-label="Routine View" hidden>
+      <header class="titlebar">
+        <button
+          id="routine-back-btn"
+          type="button"
+          class="titlebar__back"
+          aria-label="Back to main menu"
+          title="Back to main menu"
+        >
+          <img src="assets/menubar-rectangle.svg" width="18" height="16" alt="" aria-hidden="true">
+        </button>
+
+        <div class="titlebar__center">
+          <span id="routine-date-label">07/12/2026 - Monday</span>
+        </div>
+
+        <div class="titlebar__phrase-wrap">
+          <label for="routine-phrase-input" class="titlebar__phrase-label">Phrase of the day:</label>
+          <input
+            id="routine-phrase-input"
+            type="text"
+            class="titlebar__phrase-input"
+            autocomplete="off"
+            aria-label="Phrase of the day"
+          >
+        </div>
+      </header>
+
+      <div class="editorial-canvas">
+        <button
+          id="routine-period-banner"
+          type="button"
+          class="accent-banner accent-banner--routine"
+          aria-label="Switch routine period"
+          title="Click to switch period (Morning / Afternoon / Night)"
+        >
+          <img
+            src="assets/sun-max.svg"
+            width="26"
+            height="26"
+            class="accent-banner__icon"
+            alt=""
+            aria-hidden="true"
+          >
+          <span id="routine-period-label" class="accent-banner__title">Morning</span>
+        </button>
+
+        <div class="routine-list-frame">
+          <div class="routine-add-row">
+            <input
+              id="routine-add-input"
+              type="text"
+              class="routine-add-input"
+              placeholder="i..."
+              aria-label="Add a new routine task"
+              autocomplete="off"
+            >
+          </div>
+          <ul id="routine-task-list" class="task-list" aria-label="Routine tasks"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR_USER -->
+    <section id="view-calendar" class="view view--calendar" aria-label="Calendar View" hidden>
+      <header class="titlebar">
+        <button
+          id="calendar-back-btn"
+          type="button"
+          class="titlebar__back"
+          aria-label="Back to main menu"
+          title="Back to main menu"
+        >
+          <img src="assets/menubar-rectangle.svg" width="18" height="16" alt="" aria-hidden="true">
+        </button>
+
+        <div class="titlebar__center">
+          <span>Calendar</span>
+        </div>
+
+        <div class="titlebar__phrase-wrap">
+          <label for="calendar-phrase-input" class="titlebar__phrase-label">Phrase of the month:</label>
+          <input
+            id="calendar-phrase-input"
+            type="text"
+            class="titlebar__phrase-input"
+            autocomplete="off"
+            aria-label="Phrase of the month"
+          >
+        </div>
+      </header>
+
+      <div class="editorial-canvas">
+        <div class="accent-banner accent-banner--calendar">
+          <img
+            src="assets/sun-max.svg"
+            width="26"
+            height="26"
+            class="accent-banner__icon"
+            alt=""
+            aria-hidden="true"
+          >
+          <div class="accent-banner__year-controls">
+            <button
+              id="cal-year-prev"
+              type="button"
+              class="banner-year-btn"
+              aria-label="Previous year"
+              title="Previous year"
+            >&#8249;</button>
+            <span id="calendar-year-label" class="accent-banner__title accent-banner__title--year">2026</span>
+            <button
+              id="cal-year-next"
+              type="button"
+              class="banner-year-btn"
+              aria-label="Next year"
+              title="Next year"
+            >&#8250;</button>
+          </div>
+        </div>
+
+        <div class="calendar-strip-wrap">
+          <button
+            id="cal-scroll-prev"
+            type="button"
+            class="cal-scroll-btn cal-scroll-btn--prev"
+            aria-label="Previous months"
+            title="Scroll left"
+          >&#8249;</button>
+
+          <div id="calendar-strip" class="calendar-strip" tabindex="0" aria-label="Months"></div>
+
+          <button
+            id="cal-scroll-next"
+            type="button"
+            class="cal-scroll-btn cal-scroll-btn--next"
+            aria-label="Next months"
+            title="Scroll right"
+          >&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="transition-layer" class="transition-layer" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
